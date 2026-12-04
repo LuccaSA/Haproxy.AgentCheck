@@ -1,0 +1,21 @@
+name: Opengrep
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  opengrep-back:
+    uses: LuccaSA/actions/.github/workflows/opengrep.yml@92117d5d30ef0ad24041b677eea482d655dd23d0 # v3.2.0
+    secrets: inherit
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+      security-events: write
+      packages: write
+    with:
+      runs-on: ubuntu-latest
+      opengrep-target: Haproxy.AgentCheck
